@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Details - TravelRescue</title>
+</head>
+<body>
+
+<h1>Case Details</h1>
+
+<h2>Case TR{{ case['case_id'] }}</h2>
+
+<h3>Traveller Information</h3>
+
+<p>Name: {{ case['traveller_name'] }}</p>
+<p>Booking Reference: {{ case['booking_ref'] }}</p>
+<p>Flight Number: {{ case['flight_no'] }}</p>
+<p>Route: {{ case['origin'] }} - {{ case['destination'] }}</p>
+
+<h3>Disruption Information</h3>
+
+<p>Disruption: {{ case['disruption_type'] }}</p>
+<p>Delay: {{ case['delay_hours'] }} hours</p>
+<p>Connecting Journey: {{ case['connecting_journey'] }}</p>
+<p>Priority: {{ case['priority'] }}</p>
+
+<hr>
+
+<h2>Update Case</h2>
+
+<form method="POST">
+
+    <label>Case Status</label>
+    <select name="status">
+        <option value="Open"
+        {% if case['status'] == 'Open' %}selected{% endif %}>
+            Open
+        </option>
+
+        <option value="In Progress"
+        {% if case['status'] == 'In Progress' %}selected{% endif %}>
+            In Progress
+        </option>
+
+        <option value="Resolved"
+        {% if case['status'] == 'Resolved' %}selected{% endif %}>
+            Resolved
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Recovery Option</label>
+    <select name="recovery_option">
+        <option value="Not Assigned"
+        {% if case['recovery_option'] == 'Not Assigned' %}selected{% endif %}>
+            Not Assigned
+        </option>
+
+        <option value="Rebooking"
+        {% if case['recovery_option'] == 'Rebooking' %}selected{% endif %}>
+            Rebooking
+        </option>
+
+        <option value="Alternative Route"
+        {% if case['recovery_option'] == 'Alternative Route' %}selected{% endif %}>
+            Alternative Route
+        </option>
+
+        <option value="Hotel Assistance"
+        {% if case['recovery_option'] == 'Hotel Assistance' %}selected{% endif %}>
+            Hotel Assistance
+        </option>
+
+        <option value="Voucher"
+        {% if case['recovery_option'] == 'Voucher' %}selected{% endif %}>
+            Voucher
+        </option>
+
+        <option value="Baggage Tracing"
+        {% if case['recovery_option'] == 'Baggage Tracing' %}selected{% endif %}>
+            Baggage Tracing
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Refund Status</label>
+    <select name="refund_status">
+        <option value="Not Applicable"
+        {% if case['refund_status'] == 'Not Applicable' %}selected{% endif %}>
+            Not Applicable
+        </option>
+
+        <option value="Pending"
+        {% if case['refund_status'] == 'Pending' %}selected{% endif %}>
+            Pending
+        </option>
+
+        <option value="Approved"
+        {% if case['refund_status'] == 'Approved' %}selected{% endif %}>
+            Approved
+        </option>
+
+        <option value="Rejected"
+        {% if case['refund_status'] == 'Rejected' %}selected{% endif %}>
+            Rejected
+        </option>
+
+        <option value="Processed"
+        {% if case['refund_status'] == 'Processed' %}selected{% endif %}>
+            Processed
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Save Changes</button>
+
+</form>
+
+<br>
+<a href="/cases">Back to All Cases</a>
+
+</body>
+</html>

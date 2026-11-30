@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Cases</title>
+</head>
+<body>
+
+<h1>Travel Disruption Cases</h1>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Case ID</th>
+    <th>Traveller</th>
+    <th>Flight</th>
+    <th>Route</th>
+    <th>Disruption</th>
+    <th>Priority</th>
+    <th>Status</th>
+    <th>Refund</th>
+    <th>Action</th>
+</tr>
+
+{% for case in cases %}
+<tr>
+    <td>TR{{ case['case_id'] }}</td>
+    <td>{{ case['traveller_name'] }}</td>
+    <td>{{ case['flight_no'] }}</td>
+    <td>{{ case['origin'] }} - {{ case['destination'] }}</td>
+    <td>{{ case['disruption_type'] }}</td>
+    <td>{{ case['priority'] }}</td>
+    <td>{{ case['status'] }}</td>
+    <td>{{ case['refund_status'] }}</td>
+</tr>
+<td>
+    <a href="/case/{{ case['case_id'] }}">Manage Case</a>
+</td> 
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/report">Report New Case</a>
+<br><br>
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

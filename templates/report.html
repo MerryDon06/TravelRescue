@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Disruption</title>
+</head>
+<body>
+
+<h1>Report a Travel Disruption</h1>
+
+<form method="POST">
+
+    <label>Traveller Name</label>
+    <input type="text" name="traveller_name" required><br><br>
+
+    <label>Booking Reference</label>
+    <input type="text" name="booking_ref" required><br><br>
+
+    <label>Flight Number</label>
+    <input type="text" name="flight_no" required><br><br>
+
+    <label>Origin</label>
+    <input type="text" name="origin" required><br><br>
+
+    <label>Destination</label>
+    <input type="text" name="destination" required><br><br>
+
+    <label>Disruption Type</label>
+    <select name="disruption_type">
+        <option>Delay</option>
+        <option>Cancellation</option>
+        <option>Missed Connection</option>
+        <option>Baggage</option>
+    </select><br><br>
+
+    <label>Delay Hours</label>
+    <input type="number" name="delay_hours"
+           min="0" step="0.5" value="0" required><br><br>
+
+    <label>Connecting Journey?</label>
+    <select name="connecting_journey">
+        <option>Yes</option>
+        <option>No</option>
+    </select><br><br>
+
+    <button type="submit">Submit Report</button>
+
+</form>
+
+<br>
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

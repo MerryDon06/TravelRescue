@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TravelRescue | Operations Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>✈ TravelRescue</h2>
+    <p class="sidebar-subtitle">Operations Management</p>
+
+    <a class="active" href="/">Dashboard</a>
+    <a href="/report">Report Disruption</a>
+    <a href="/cases">Manage Cases</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Operations Dashboard</h1>
+            <p>Monitor and manage travel disruptions.</p>
+        </div>
+
+        <a class="primary-btn" href="/report">+ New Report</a>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-container">
+
+        <div class="kpi-card">
+            <p>Total Cases</p>
+            <h2>{{ total_cases }}</h2>
+        </div>
+
+        <div class="kpi-card">
+            <p>Open / In Progress</p>
+            <h2>{{ open_cases }}</h2>
+        </div>
+
+        <div class="kpi-card critical">
+            <p>Critical Cases</p>
+            <h2>{{ critical_cases }}</h2>
+        </div>
+
+        <div class="kpi-card">
+            <p>Pending Refunds</p>
+            <h2>{{ pending_refunds }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="chart-container">
+
+        <div class="chart-card">
+            <h3>Cases by Priority</h3>
+            <canvas id="priorityChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Disruptions by Type</h3>
+            <canvas id="disruptionChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- RECENT CASES -->
+    <div class="table-card">
+
+        <h3>Recent Cases</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Case ID</th>
+                    <th>Traveller</th>
+                    <th>Route</th>
+                    <th>Disruption</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for case in recent_cases %}
+                <tr>
+                    <td>TR{{ case['case_id'] }}</td>
+                    <td>{{ case['traveller_name'] }}</td>
+                    <td>{{ case['origin'] }} - {{ case['destination'] }}</td>
+                    <td>{{ case['disruption_type'] }}</td>
+                    <td>{{ case['priority'] }}</td>
+                    <td>{{ case['status'] }}</td>
+                    <td>
+                        <a href="/case/{{ case['case_id'] }}">View</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No cases reported yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+
+<script id="chart-data" type="application/json">
+{
+    "priorityLabels": {{ priority_data | map(attribute='priority') | list | tojson }},
+    "priorityCounts": {{ priority_data | map(attribute='count') | list | tojson }},
+    "disruptionLabels": {{ disruption_data | map(attribute='disruption_type') | list | tojson }},
+    "disruptionCounts": {{ disruption_data | map(attribute='count') | list | tojson }}
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartData = JSON.parse(
+        document.getElementById("chart-data").textContent
+    );
+
+    console.log("Chart data:", chartData);
+
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js failed to load.");
+        return;
+    }
+
+    // Priority Doughnut Chart
+    new Chart(document.getElementById("priorityChart"), {
+        type: "doughnut",
+        data: {
+            labels: chartData.priorityLabels,
+            datasets: [{
+                label: "Cases",
+                data: chartData.priorityCounts,
+                backgroundColor: [
+                    "#DC2626",
+                    "#F59E0B",
+                    "#3B82F6",
+                    "#16A34A"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+
+    // Disruption Bar Chart
+    new Chart(document.getElementById("disruptionChart"), {
+        type: "bar",
+        data: {
+            labels: chartData.disruptionLabels,
+            datasets: [{
+                label: "Number of Cases",
+                data: chartData.disruptionCounts,
+                backgroundColor: "#4263EB"
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+</body>
+</html>
